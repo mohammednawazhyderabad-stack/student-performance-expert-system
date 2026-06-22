@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Evaluation Expert System</title>
+    <meta name="description" content="An expert system to evaluate and track student marks, grades, and performance insights.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Performance Expert System</h1>
+            <p>Intelligent Student Grade Tracking & Evaluation</p>
+        </header>
+
+        <main class="grid-layout">
+            <!-- Left Column: Input Form -->
+            <section class="glass-panel input-section">
+                <h2>Add Subject Marks</h2>
+                <form id="marks-form">
+                    <div class="form-group">
+                        <label for="subject-name">Subject Name</label>
+                        <input type="text" id="subject-name" placeholder="e.g., Mathematics" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject-mark">Marks Obtained (0-100)</label>
+                        <input type="number" id="subject-mark" min="0" max="100" placeholder="e.g., 85" required>
+                    </div>
+                    <button type="submit" class="primary-btn">
+                        <span>Evaluate & Add</span>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right Column: Dashboard & Results -->
+            <section class="glass-panel dashboard-section">
+                <h2>Student Profile</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Average Score</span>
+                        <span class="stat-value" id="avg-score">--</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Overall Grade</span>
+                        <span class="stat-value" id="overall-grade">--</span>
+                    </div>
+                </div>
+
+                <div class="expert-insight">
+                    <h3>Expert System Analysis</h3>
+                    <p id="expert-recommendation">Waiting for data input...</p>
+                </div>
+
+                <div class="subjects-list">
+                    <h3>Subject Records</h3>
+                    <div id="subjects-container" class="scroll-container">
+                        <!-- Subject items will be injected here via JS -->
+                        <div class="empty-state">No subjects added yet.</div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button id="generate-report-btn" class="primary-btn" style="margin-top: 0;">Generate Report Card</button>
+                    <button id="clear-data-btn" class="secondary-btn" style="margin-top: 0;">Clear Data</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Report Card Modal -->
+    <div id="report-modal" class="modal-overlay hidden">
+        <div class="modal-content report-card">
+            <button id="close-modal-btn" class="close-btn">&times;</button>
+            
+            <div class="report-header">
+                <h2>Official Student Report Card</h2>
+                <p>Performance Evaluation Expert System</p>
+                <div class="report-date" id="report-date"></div>
+            </div>
+
+            <div class="report-body">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                            <th>Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="report-table-body">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+
+                <div class="report-summary">
+                    <div class="summary-item">
+                        <span>Average Score:</span>
+                        <strong id="report-avg">--</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Overall Grade:</span>
+                        <strong id="report-grade">--</strong>
+                    </div>
+                </div>
+
+                <div class="report-analysis">
+                    <h3>Expert System Remarks</h3>
+                    <p id="report-remarks"></p>
+                </div>
+            </div>
+
+            <div class="report-footer">
+                <button id="print-report-btn" class="primary-btn">
+                    <span>Print Report Card</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
